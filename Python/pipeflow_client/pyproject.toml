@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipeflow-client"
+version = "0.1.0"
+description = "Friendly Python wrapper for the pipeflow.v1 gRPC service"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name="Your Name"}]
+dependencies = ["grpcio>=1.56"]
+optional-dependencies = { dev = ["grpcio-tools>=1.56"] }
+
+[project.urls]
+Homepage = "https://example.com"

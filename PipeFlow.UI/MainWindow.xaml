@@ -1,0 +1,191 @@
+﻿<Window x:Class="PipeFlow.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PipeFlow.UI"
+        xmlns:core="clr-namespace:BasicPipeFlowApp;assembly=BasicPipeFlowApp"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        Title="Pipe/Channel Flow" Height="620" Width="540">
+    <ScrollViewer Padding="16" VerticalScrollBarVisibility="Auto">
+        <StackPanel Orientation="Vertical" Margin="0">
+
+            <!-- Solver selection -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="Flow Type:" VerticalAlignment="Center" />
+                <ComboBox Margin="6,0,0,0" ItemsSource="{Binding FlowKinds}" SelectedItem="{Binding SelectedKind}" Width="180"/>
+            </StackPanel>
+
+            <!-- Geometry -->
+            <GroupBox Header="Geometry" Margin="0,0,0,8">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Length:" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1" Margin="6,0,16,0" Text="{Binding Length, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Grid.Column="2" Text="Half Height:" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="3" Margin="6,0,0,0" Text="{Binding HalfHeight, UpdateSourceTrigger=PropertyChanged}"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Mesh -->
+            <GroupBox Header="Mesh" Margin="0,0,0,8">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Nx:" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1" Margin="6,0,16,0" Text="{Binding Nx, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Grid.Column="2" Text="Ny:" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="3" Margin="6,0,0,0" Text="{Binding Ny, UpdateSourceTrigger=PropertyChanged}"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Fluid -->
+            <GroupBox Header="Fluid" Margin="0,0,0,8">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Density:" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="1" Margin="6,0,16,0" Text="{Binding Density, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Grid.Column="2" Text="Viscosity:" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="3" Margin="6,0,0,0" Text="{Binding Viscosity, UpdateSourceTrigger=PropertyChanged}"/>
+                </Grid>
+            </GroupBox>
+
+            <!-- Export -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="Export CSV:" VerticalAlignment="Center"/>
+                <TextBox Margin="8,0,0,0" Width="320" Text="{Binding ExportPath, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+
+            <!-- Buttons + status -->
+            <DockPanel LastChildFill="False" Margin="0,0,0,8">
+                <TextBlock DockPanel.Dock="Left" Text="{Binding Status}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="Run" Width="90" Margin="0,0,8,0" Command="{Binding RunCommand}"/>
+                    <Button Content="Cancel" Width="90" Command="{Binding CancelCommand}"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Simple results preview -->
+            <!--<Viewbox Stretch="Uniform" Height="260" Margin="0,12,0,0">-->
+                <Grid Width="400" Height="240" Margin="0,0,0,0" Background="White">
+                    <!--The drawing surface-->
+                    <Canvas Width="400" Height="240" ClipToBounds="True">
+                        <Polyline Points="{Binding Points}" Stroke="#4EA3FF" StrokeThickness="2"/>
+
+                    </Canvas>
+
+                    <!--AXES (overlayed as rectangles so we don't need arithmetic)-->
+                    <!--X axis (bottom)-->
+                    <Rectangle Height="1" Fill="#555"
+               HorizontalAlignment="Stretch" VerticalAlignment="Bottom"/>
+                    <!--Y axis (left)-->
+                    <Rectangle Width="1" Fill="#555"
+               HorizontalAlignment="Left" VerticalAlignment="Stretch"/>
+
+                    <!--TICK MARKS for max values-->
+                    <!--X max tick at bottom-right-->
+                    <Rectangle Width="1" Height="6" Fill="#777"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                    <!--Y max tick at top-left-->
+                    <Rectangle Width="6" Height="1" Fill="#777"
+               HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+                    <!--LABELS-->
+                    <!--X-axis label centered under axis-->
+                    <TextBlock Text="Velocity" Foreground="Black" 
+                               HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                               Margin="0,0,0,4" FontSize="15"/>
+                    <!--Y-axis label rotated along left-->
+                    <TextBlock Text="Position" Foreground="Black"
+                               HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,76,0,0"  FontSize="15">
+                        <TextBlock.RenderTransform>
+                            <RotateTransform Angle="-90"/>
+                        </TextBlock.RenderTransform>
+                    </TextBlock>
+
+
+
+                    <!--Max value labels near ticks-->
+                    <TextBlock Text="{Binding XMaxText}" Foreground="#AAA" FontSize="12"
+               HorizontalAlignment="Right" VerticalAlignment="Bottom"
+               Margin="0,0,8,8"/>
+                    <TextBlock Text="{Binding YMaxText}" Foreground="#AAA" FontSize="12"
+               HorizontalAlignment="Left" VerticalAlignment="Top"
+               Margin="48,-8,0,0"/>
+                </Grid>
+                <!--</Viewbox>-->
+
+            <!--<Viewbox Stretch="Uniform" Height="260" Margin="0,12,0,0">
+                <Grid>
+                    <Canvas x:Name="PlotCanvas" MinWidth="400" MinHeight="240" Background="White">
+                        <Polyline Points="{Binding Points}" Stroke="#4EA3FF" StrokeThickness="2">
+                            <Polyline.RenderTransform>
+                                <TransformGroup>
+                                    -->
+            <!-- scale to current size -->
+            <!--
+                                    <ScaleTransform
+            ScaleX="{Binding ElementName=PlotCanvas, Path=ActualWidth}"
+            ScaleY="{Binding ElementName=PlotCanvas, Path=ActualHeight}"/>
+                                    -->
+            <!-- flip Y (screen Y grows downward) -->
+            <!--
+                                    <ScaleTransform ScaleY="-1"/>
+                                    -->
+            <!-- push back down after flip -->
+            <!--
+                                    <TranslateTransform
+            Y="{Binding ElementName=PlotCanvas, Path=ActualHeight}"/>
+                                </TransformGroup>
+                            </Polyline.RenderTransform>
+                        </Polyline>
+                    </Canvas>
+                </Grid>
+            </Viewbox>-->
+
+            <!--<Viewbox Stretch="Uniform" Height="260" Margin="0,12,0,0">
+                <Grid>
+                    <Canvas Width="400" Height="240" Background="White">
+                        <Line X1="0" Y1="240" X2="400" Y2="240" Stroke="#444" StrokeThickness="2"/>
+                        <Line X1="0" Y1="0"   X2="0"   Y2="240" Stroke="#444" StrokeThickness="2"/>
+
+                        <Polyline Points="{Binding Points}"
+                Stroke="#4EA3FF"
+                StrokeThickness="2"
+                SnapsToDevicePixels="True" />
+                    </Canvas>
+                </Grid>
+            </Viewbox>-->
+
+            <!--<Polyline Height="300"  Name="_myPolyline" Stroke="Red" Tag="123213" StrokeThickness="4" Points="{Binding Points}" ></Polyline>-->
+            <!--<GroupBox Header="Result (first 10 rows)" Margin="0,12,0,0">
+                <ItemsControl ItemsSource="{Binding Position}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Width="120" Text="{Binding .}"/>
+                                <TextBlock Text="{Binding DataContext.Velocity[${index}], RelativeSource={RelativeSource AncestorType=GroupBox}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </GroupBox>-->
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

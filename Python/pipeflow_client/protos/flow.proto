@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package pipeflow.v1;
+option csharp_namespace = "Pipeflow.V1";
+
+message GeometryParams { double x = 1; double y = 2; }
+message MeshParams     { int32 nx = 1; int32 ny = 2; }
+message FluidParams    { double pressure_drop = 1; double viscosity = 2; }
+
+enum FlowKind {
+  FLOW_KIND_UNSPECIFIED = 0;
+  PIPE = 1;
+  CHANNEL = 2;
+}
+
+message FlowRequest {
+  FlowKind       kind     = 1;
+  GeometryParams geometry = 2;
+  MeshParams     mesh     = 3;
+  FluidParams    fluid    = 4;
+}
+
+message FlowResponse {
+  repeated double position = 1;
+  repeated double velocity = 2;
+  double xmin = 3;
+  double xmax = 4;
+  double ymin = 5;
+  double ymax = 6;
+  map<string, double> metrics = 7;
+}
+
+message ExportOptions { bool include_header = 1; string filename = 2; }
+message ComputeExportRequest { FlowRequest request = 1; ExportOptions export = 2; }
+message ExportCsvResponse { string suggested_filename = 1; bytes data = 2; }
+
+message CsvChunk { bytes data = 1; }
+
+service FlowService {
+  rpc Compute(FlowRequest) returns (FlowResponse);
+  rpc ComputeCsv(ComputeExportRequest) returns (ExportCsvResponse);
+  rpc ComputeCsvStream(ComputeExportRequest) returns (stream CsvChunk);
+}

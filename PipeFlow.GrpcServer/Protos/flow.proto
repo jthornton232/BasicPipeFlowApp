@@ -1,0 +1,65 @@
+﻿syntax = "proto3";
+
+package pipeflow.v1;
+option csharp_namespace = "Pipeflow.V1";
+
+message GeometryParams {
+  double x = 1; // length L
+  double y = 2; // radius (pipe) or half-height (channel)
+}
+
+message MeshParams {
+  int32 nx = 1;
+  int32 ny = 2;
+}
+
+message FluidParams {
+  double pressure_drop = 1; // ΔP across L
+  double viscosity = 2;     // μ
+}
+
+enum FlowKind {
+  FLOW_KIND_UNSPECIFIED = 0;
+  PIPE = 1;
+  CHANNEL = 2;
+}
+
+message FlowRequest {
+  FlowKind kind = 1;
+  GeometryParams geometry = 2;
+  MeshParams mesh = 3;
+  FluidParams fluid = 4;
+}
+
+message FlowResponse {
+  repeated double position = 1;
+  repeated double velocity = 2;
+  double xmin = 3;
+  double xmax = 4;
+  double ymin = 5;
+  double ymax = 6;
+  map<string, double> metrics = 7;
+}
+
+message FlowResult {
+  repeated double position = 1;
+  repeated double velocity = 2;
+}
+
+service FlowService {
+  rpc Compute(FlowRequest) returns (FlowResponse);
+}
+
+message ExportRequest {
+  FlowResult flow = 1;
+  string path = 2;
+  bool include_header = 3;
+}
+
+message ExportResponse {
+  bytes data = 1;
+}
+
+service ExportService {
+  rpc Export(ExportRequest) returns (ExportResponse);
+}

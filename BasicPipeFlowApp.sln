@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BasicPipeFlowApp", "BasicPipeFlowApp\BasicPipeFlowApp.csproj", "{9A17A283-4E6F-4CC9-BCEE-E46FFEAABB0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PipeFlow.UI", "PipeFlow.UI\PipeFlow.UI.csproj", "{0B577EDB-078B-4B39-98F6-023B59DE29FF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PipeFlow.GrpcServer", "PipeFlow.GrpcServer\PipeFlow.GrpcServer.csproj", "{4E6F9658-2E90-4D8A-9402-F0A1F29F8750}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9A17A283-4E6F-4CC9-BCEE-E46FFEAABB0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A17A283-4E6F-4CC9-BCEE-E46FFEAABB0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A17A283-4E6F-4CC9-BCEE-E46FFEAABB0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A17A283-4E6F-4CC9-BCEE-E46FFEAABB0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B577EDB-078B-4B39-98F6-023B59DE29FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B577EDB-078B-4B39-98F6-023B59DE29FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B577EDB-078B-4B39-98F6-023B59DE29FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B577EDB-078B-4B39-98F6-023B59DE29FF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4E6F9658-2E90-4D8A-9402-F0A1F29F8750}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E6F9658-2E90-4D8A-9402-F0A1F29F8750}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E6F9658-2E90-4D8A-9402-F0A1F29F8750}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E6F9658-2E90-4D8A-9402-F0A1F29F8750}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4DEABD51-DE6C-4885-AC7D-369B4E4A0BC0}
+	EndGlobalSection
+EndGlobal
